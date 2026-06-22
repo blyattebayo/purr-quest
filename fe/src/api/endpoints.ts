@@ -1,0 +1,32 @@
+export const PLUGIN_PUBLIC_API = '/api/v1/plugins/purr_quest';
+export const CORE_AUTH_API = '/api/v1/auth';
+
+export const endpoints = {
+  authLogin: `${CORE_AUTH_API}/login`,
+  authRegister: `${CORE_AUTH_API}/register`,
+  authResendVerification: `${CORE_AUTH_API}/email/verification-notification`,
+  authForgotPassword: `${CORE_AUTH_API}/password/forgot`,
+  authResetPassword: `${CORE_AUTH_API}/password/reset`,
+  authCurrent: `${CORE_AUTH_API}/current`,
+  authLogout: `${CORE_AUTH_API}/logout`,
+  bootstrap: `${PLUGIN_PUBLIC_API}/bootstrap`,
+  attempts: `${PLUGIN_PUBLIC_API}/drill-attempts`,
+  attemptHistory: `${PLUGIN_PUBLIC_API}/attempt-history`,
+  attempt: (id: number) => `${PLUGIN_PUBLIC_API}/drill-attempts/${id}`,
+  attemptFinish: (id: number) => `${PLUGIN_PUBLIC_API}/drill-attempts/${id}/finish`,
+  attemptNote: (id: number) => `${PLUGIN_PUBLIC_API}/drill-attempts/${id}/note`,
+  programs: `${PLUGIN_PUBLIC_API}/programs`,
+  program: (code: string) => `${PLUGIN_PUBLIC_API}/programs/${encodeURIComponent(code)}`,
+  programEnroll: (code: string) => `${PLUGIN_PUBLIC_API}/programs/${encodeURIComponent(code)}/enroll`,
+  assessmentQuestions: `${PLUGIN_PUBLIC_API}/assessment/questions`,
+  petAssessment: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}/assessment`,
+  petMetrics: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}/metrics`,
+  petReport: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}/report`,
+  progression: `${PLUGIN_PUBLIC_API}/progression`,
+  achievements: `${PLUGIN_PUBLIC_API}/achievements`,
+  pets: `${PLUGIN_PUBLIC_API}/pets`,
+  pet: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}`,
+  petProfile: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}/profile`,
+  petAttemptHistory: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}/attempt-history`,
+  petActivate: (id: number) => `${PLUGIN_PUBLIC_API}/pets/${id}/activate`,
+} as const;

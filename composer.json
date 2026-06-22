@@ -1,0 +1,44 @@
+{
+    "name": "plm/purr-quest-plugin",
+    "type": "library",
+    "description": "PurrQuest — gamified cat-owner companion plugin for PLM 2.0.",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Plugins\\PurrQuest\\": "be/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Plugins\\PurrQuest\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "plm/plugin-test-kit": "@dev"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../be/sdk-testing",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../../be/sdk",
+            "options": { "symlink": true }
+        }
+    ],
+    "scripts": {
+        "test": "vendor/bin/pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

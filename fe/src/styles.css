@@ -1,0 +1,191 @@
+/* Шрифты макета. */
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/*
+ * Tailwind v4 БЕЗ preflight: подключаем только theme + utilities, чтобы
+ * глобальный reset не протёк в antd/Tailwind хоста (плагин монтируется в DOM
+ * хоста). Базовый reset делаем сами, ограниченно под .pq-root.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source './';
+
+@theme {
+  --radius: 1.25rem;
+
+  --color-cream: oklch(0.953 0.035 84);
+  --color-parchment: oklch(0.972 0.028 88);
+  --color-ivory: oklch(0.977 0.022 87);
+  --color-brown-ink: oklch(0.31 0.025 60);
+  --color-sage: oklch(0.71 0.07 110);
+  --color-yellow-warm: oklch(0.87 0.13 85);
+  --color-orange-reward: oklch(0.74 0.17 60);
+  --color-coral: oklch(0.74 0.11 30);
+  --color-dusty-blue: oklch(0.6 0.07 230);
+  --color-beige: oklch(0.78 0.03 75);
+  --color-border: oklch(0.86 0.03 75);
+
+  --color-primary-foreground: oklch(0.99 0.01 85);
+
+  --font-display: 'Comfortaa', system-ui, sans-serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
+}
+
+/* Корень микро-приложения: фон, шрифт, локальный reset (вместо preflight). */
+.pq-root {
+  background-color: var(--color-cream);
+  color: var(--color-brown-ink);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(oklch(0.7 0.04 70 / 0.08) 1px, transparent 1px),
+    radial-gradient(oklch(0.7 0.04 70 / 0.06) 1px, transparent 1px);
+  background-size: 22px 22px, 37px 37px;
+  background-position: 0 0, 11px 11px;
+}
+
+.pq-root *,
+.pq-root *::before,
+.pq-root *::after {
+  box-sizing: border-box;
+}
+
+.pq-root h1,
+.pq-root h2,
+.pq-root h3,
+.pq-root h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/*
+ * Нейтрализация UA-хрома кнопок БЕЗ перебивания утилит: reset помещён в
+ * @layer base (ниже utilities), поэтому bg-, border-, text- и p-утилиты у кнопок
+ * выигрывают. font/cursor не конфликтуют с утилитами.
+ */
+.pq-root button {
+  font: inherit;
+  cursor: pointer;
+}
+@layer base {
+  .pq-root button {
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* Видимый фокус для доступности (клавиатура). */
+.pq-root :focus-visible {
+  outline: 2px solid var(--color-orange-reward);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+.pq-root input,
+.pq-root textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.pq-root img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ───────── Анимации оверлеев/модалок ───────── */
+@keyframes pq-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pq-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pq-sheet-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.pq-overlay { animation: pq-fade-in 0.15s ease-out; }
+.pq-pop { animation: pq-pop-in 0.2s ease-out; }
+.pq-sheet { animation: pq-sheet-in 0.22s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-overlay, .pq-pop, .pq-sheet { animation: none; }
+}
+
+@media print {
+  .pq-root {
+    background: white !important;
+    color: black !important;
+  }
+
+  .pq-root > div,
+  .pq-root main {
+    min-height: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+
+  .pq-root nav,
+  .pq-no-print {
+    display: none !important;
+  }
+
+  .pq-report-page {
+    font-size: 12pt;
+  }
+
+  .pq-report-body {
+    margin-top: 0.75rem !important;
+  }
+
+  .pq-report-body .paper-card {
+    break-inside: avoid;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  .pq-report-body * {
+    color: black !important;
+  }
+}
+
+/* ───────── Sticker-book утилиты (из макета) ───────── */
+@utility paper-card {
+  background: var(--color-ivory);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.6) inset,
+    0 4px 0 -3px oklch(0.85 0.03 75 / 0.45),
+    0 10px 22px -14px oklch(0.4 0.04 60 / 0.16);
+  border: 1px solid oklch(0.88 0.025 75);
+}
+
+@utility tape-strip {
+  position: absolute;
+  width: 56px;
+  height: 18px;
+  background: oklch(0.88 0.13 85 / 0.7);
+  border-left: 1px dashed oklch(0.75 0.1 80 / 0.5);
+  border-right: 1px dashed oklch(0.75 0.1 80 / 0.5);
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px oklch(0.3 0.03 60 / 0.15);
+}
+
+@utility wobble-1 {
+  transform: rotate(-0.6deg);
+}
+@utility wobble-2 {
+  transform: rotate(0.8deg);
+}
+@utility wobble-3 {
+  transform: rotate(-1.2deg);
+}

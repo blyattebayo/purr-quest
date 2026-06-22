@@ -1,0 +1,36 @@
+{
+  "id": "purr_quest",
+  "name": "PurrQuest",
+  "version": "0.1.0",
+  "coreVersionRange": "^0.0.0",
+  "backend": {
+    "provider": "Plugins\\PurrQuest\\PurrQuestServiceProvider",
+    "psr4Path": "be",
+    "routes": {
+      "file": "be/routes.php"
+    }
+  },
+  "db": {
+    "tablePrefix": "plg_purr_quest_"
+  },
+  "acl": {
+    "capabilities": [
+      {
+        "resource": "plugin.purr_quest.access",
+        "action": "access",
+        "label": "Access PurrQuest",
+        "scope": "admin"
+      }
+    ],
+    "defaultAdminRoles": ["system.admin"]
+  },
+  "frontend": {
+    "contractVersion": "1.0",
+    "bundle": "/plugins/purr_quest/fe/plugin.js",
+    "mountPath": "/plugins/purr_quest",
+    "navigation": {
+      "title": "PurrQuest",
+      "section": "content"
+    }
+  }
+}
