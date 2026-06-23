@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Plugins\PurrQuest\Session;
 
 use Illuminate\Support\Carbon;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 
 /**

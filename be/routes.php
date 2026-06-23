@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Plm\PluginSdk\Routing\CoreMiddleware;
-use Plm\PluginSdk\Routing\PluginRoutes;
-use Plm\PluginSdk\Routing\RouteGroup;
+use Polymorph\PluginSdk\Routing\CoreMiddleware;
+use Polymorph\PluginSdk\Routing\PluginRoutes;
+use Polymorph\PluginSdk\Routing\RouteGroup;
 use Plugins\PurrQuest\Http\Controllers\PurrQuestAchievementController;
 use Plugins\PurrQuest\Http\Controllers\PurrQuestAssessmentController;
 use Plugins\PurrQuest\Http\Controllers\PurrQuestAttemptController;

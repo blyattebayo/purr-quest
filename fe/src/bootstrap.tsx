@@ -1,4 +1,4 @@
-import { createStubHost, loadValidationConstraintsFromApi, type PluginHttp } from '@plm/plugin-sdk';
+import { createStubHost, loadValidationConstraintsFromApi, type PluginHttp } from '@polymorph/plugin-sdk';
 import { PLUGIN_MOUNT_PATH } from './app/paths';
 import { mount } from './entry';
 

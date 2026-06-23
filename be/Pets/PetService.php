@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Plugins\PurrQuest\Pets;
 
-use Plm\PluginSdk\Data\PluginRecord;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\PluginRecord;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 
 /**

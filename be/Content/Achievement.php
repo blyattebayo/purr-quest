@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Plugins\PurrQuest\Content;
 
-use Plm\PluginSdk\Data\PluginRecord;
+use Polymorph\PluginSdk\Data\PluginRecord;
 
 /** Достижение-стикер: контент (definition purr_quest.achievements) + условие выдачи. */
 final class Achievement

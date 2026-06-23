@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Plugins\PurrQuest\Content;
 
-use Plm\PluginSdk\Data\DefinitionSeeder;
-use Plm\PluginSdk\Data\PluginRecord;
-use Plm\PluginSdk\Data\RecordStore;
-use Plm\PluginSdk\Validation\ValidationConstraints;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\PluginRecord;
+use Polymorph\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Validation\ValidationConstraints;
 
 /**
  * Каталог PurrQuest v2 поверх платформы данных ядра.
@@ -51,13 +51,13 @@ final class PurrQuestContent
     }
 
     /** Идемпотентный сидинг схем (вызывается из onEnable провайдера). */
-    public static function seedDefinitions(DefinitionSeeder $seeder): void
+    public static function seedDefinitions(DefinitionSeeder $seeder, ValidationConstraints $rules): void
     {
         // Программы v2: course выпускается, habit бесконечный и работает на streak.
         $seeder->ensureDefinition(self::DEF_PROGRAMS, [
             'name' => 'PurrQuest Programs',
             'fields' => [
-                ['name' => 'code', 'type' => 'string', 'rules' => ['required' => true, 'regex' => ValidationConstraints::slug()->phpPattern()], 'indexed' => true],
+                ['name' => 'code', 'type' => 'string', 'rules' => ['required' => true, 'regex' => $rules->slug()->phpPattern()], 'indexed' => true],
                 ['name' => 'type', 'type' => 'string', 'rules' => ['required' => true, 'in' => ['course', 'habit']], 'indexed' => true],
                 ['name' => 'category', 'type' => 'string', 'rules' => ['required' => true], 'indexed' => true],
                 ['name' => 'title', 'type' => 'string', 'rules' => ['required' => true]],
@@ -77,7 +77,7 @@ final class PurrQuestContent
         $seeder->ensureDefinition(self::DEF_PROGRAM_STAGES, [
             'name' => 'PurrQuest Program Stages',
             'fields' => [
-                ['name' => 'code', 'type' => 'string', 'rules' => ['required' => true, 'regex' => ValidationConstraints::slug()->phpPattern()], 'indexed' => true],
+                ['name' => 'code', 'type' => 'string', 'rules' => ['required' => true, 'regex' => $rules->slug()->phpPattern()], 'indexed' => true],
                 ['name' => 'program_code', 'type' => 'string', 'rules' => ['required' => true], 'indexed' => true],
                 ['name' => 'title', 'type' => 'string', 'rules' => ['required' => true]],
                 ['name' => 'description', 'type' => 'text', 'rules' => ['nullable' => true]],
@@ -90,7 +90,7 @@ final class PurrQuestContent
         $seeder->ensureDefinition(self::DEF_ACHIEVEMENTS, [
             'name' => 'PurrQuest Achievements',
             'fields' => [
-                ['name' => 'code', 'type' => 'string', 'rules' => ['required' => true, 'regex' => ValidationConstraints::slug()->phpPattern()], 'indexed' => true],
+                ['name' => 'code', 'type' => 'string', 'rules' => ['required' => true, 'regex' => $rules->slug()->phpPattern()], 'indexed' => true],
                 ['name' => 'title', 'type' => 'string', 'rules' => ['required' => true]],
                 ['name' => 'emoji', 'type' => 'string', 'rules' => ['nullable' => true]],
                 ['name' => 'description', 'type' => 'text', 'rules' => ['nullable' => true]],

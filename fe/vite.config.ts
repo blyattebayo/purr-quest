@@ -2,10 +2,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { mergeConfig } from 'vite';
-import { defineFePluginConfig } from '@plm/plugin-sdk/vite';
+import { defineFePluginConfig } from '@polymorph/plugin-sdk/vite';
 
 // Весь конфиг (base, outDir, __PLUGIN_VERSION__, __PLUGIN_MOUNT_PATH__) собирается
-// пресетом из ../plugin.json. SDK подключён как file:-зависимость (@plm/plugin-sdk).
+// пресетом из ../plugin.json. SDK подключён как file:-зависимость (@polymorph/plugin-sdk).
 const feDir = path.dirname(fileURLToPath(import.meta.url));
 const pluginConfig = defineFePluginConfig({
   dirname: feDir,

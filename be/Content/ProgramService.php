@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Plugins\PurrQuest\Content;
 
-use Plm\PluginSdk\Data\PluginRecord;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\PluginRecord;
+use Polymorph\PluginSdk\Data\RecordStore;
 
 /**
  * Каталог программ и этапов поверх платформы данных ядра. Контент мал —

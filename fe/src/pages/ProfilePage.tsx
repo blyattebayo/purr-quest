@@ -58,7 +58,7 @@ export const ProfilePage = observer(function ProfilePage() {
             </PqButton>
           ) : (
             <p className="mt-2 rounded-2xl bg-parchment/70 p-3 text-xs text-brown-ink/60">
-              Входом управляет оболочка PLM.
+              Входом управляет оболочка Polymorph.
             </p>
           )}
         </PaperCard>

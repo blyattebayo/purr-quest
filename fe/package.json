@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@plm/plugin-sdk": "file:../../../fe/sdk",
+    "@polymorph/plugin-sdk": "file:../../../polymorph-core/fe/sdk",
     "mobx": "^6.16.1",
     "mobx-react-lite": "^4.1.1",
     "react": "19.2.0",

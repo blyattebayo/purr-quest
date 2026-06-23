@@ -6,8 +6,8 @@ namespace Plugins\PurrQuest\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Plm\PluginSdk\Http\PluginResponse;
-use Plm\PluginSdk\Identity\CurrentUser;
+use Polymorph\PluginSdk\Http\PluginResponse;
+use Polymorph\PluginSdk\Identity\CurrentUser;
 use Plugins\PurrQuest\Assessment\AssessmentService;
 use Plugins\PurrQuest\Pets\PetService;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

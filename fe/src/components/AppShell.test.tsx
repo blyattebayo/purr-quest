@@ -1,4 +1,4 @@
-import { createStubHost } from '@plm/plugin-sdk';
+import { createStubHost } from '@polymorph/plugin-sdk';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';

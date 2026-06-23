@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Plugins\PurrQuest\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
-use Plm\PluginSdk\Http\PluginResponse;
-use Plm\PluginSdk\Identity\CurrentUser;
+use Polymorph\PluginSdk\Http\PluginResponse;
+use Polymorph\PluginSdk\Identity\CurrentUser;
 use Plugins\PurrQuest\Assessment\AssessmentService;
 use Plugins\PurrQuest\Content\Program;
 use Plugins\PurrQuest\Content\ProgramService;

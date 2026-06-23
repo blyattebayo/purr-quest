@@ -1,4 +1,4 @@
-import type { PluginHost } from '@plm/plugin-sdk';
+import type { PluginHost } from '@polymorph/plugin-sdk';
 import { createApi, type PurrQuestApi } from '../../api/createApi';
 import { AchievementStore } from '../../features/achievements/stores/AchievementStore';
 import { AssessmentStore } from '../../features/assessment/stores/AssessmentStore';

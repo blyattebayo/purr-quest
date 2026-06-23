@@ -1,7 +1,7 @@
 {
-    "name": "plm/purr-quest-plugin",
+    "name": "polymorph/purr-quest-plugin",
     "type": "library",
-    "description": "PurrQuest — gamified cat-owner companion plugin for PLM 2.0.",
+    "description": "PurrQuest — gamified cat-owner companion plugin for Polymorph.",
     "license": "proprietary",
     "require": {
         "php": "^8.2"
@@ -17,17 +17,17 @@
         }
     },
     "require-dev": {
-        "plm/plugin-test-kit": "@dev"
+        "polymorph/plugin-test-kit": "@dev"
     },
     "repositories": [
         {
             "type": "path",
-            "url": "../../be/sdk-testing",
+            "url": "../../polymorph-core/be/sdk-testing",
             "options": { "symlink": true }
         },
         {
             "type": "path",
-            "url": "../../be/sdk",
+            "url": "../../polymorph-core/be/sdk",
             "options": { "symlink": true }
         }
     ],

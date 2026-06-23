@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite';
-import { emailConstraint, passwordConstraint } from '@plm/plugin-sdk';
+import { emailConstraint, passwordConstraint } from '@polymorph/plugin-sdk';
 import { FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { segmentPath } from '../app/navConfig';
@@ -29,7 +29,7 @@ export const LoginPage = observer(function LoginPage() {
         <div className="text-center">
           <div className="text-5xl">🐱</div>
           <h1 className="mt-3 text-2xl font-bold">Вход в PurrQuest</h1>
-          <p className="mt-1 text-sm text-brown-ink/65">Введите учётные данные ядра PLM, чтобы продолжить квесты.</p>
+          <p className="mt-1 text-sm text-brown-ink/65">Введите учётные данные ядра Polymorph, чтобы продолжить квесты.</p>
         </div>
 
         <form className="mt-6 space-y-4" onSubmit={submit}>

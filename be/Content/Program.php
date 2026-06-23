@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Plugins\PurrQuest\Content;
 
-use Plm\PluginSdk\Data\PluginRecord;
+use Polymorph\PluginSdk\Data\PluginRecord;
 
 /** Дефиниция программы: линейный курс или фоновая привычка. */
 final class Program

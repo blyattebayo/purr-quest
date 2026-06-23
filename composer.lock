@@ -2421,11 +2421,11 @@
             "time": "2026-01-27T05:59:18+00:00"
         },
         {
-            "name": "plm/plugin-sdk",
+            "name": "polymorph/plugin-sdk",
             "version": "dev-main",
             "dist": {
                 "type": "path",
-                "url": "../../be/sdk",
+                "url": "../../polymorph-core/be/sdk",
                 "reference": "8814f5ef73432bf9b3553115aa054e7ec48f5100"
             },
             "require": {
@@ -2434,24 +2434,24 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Plm\\PluginSdk\\": "src/"
+                    "Polymorph\\PluginSdk\\": "src/"
                 }
             },
             "license": [
                 "MIT"
             ],
-            "description": "PLM 2.0 Plugin SDK: the only allowed surface between plugins and the core application.",
+            "description": "Polymorph Plugin SDK: the only allowed surface between plugins and the core application.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
             }
         },
         {
-            "name": "plm/plugin-test-kit",
+            "name": "polymorph/plugin-test-kit",
             "version": "dev-main",
             "dist": {
                 "type": "path",
-                "url": "../../be/sdk-testing",
+                "url": "../../polymorph-core/be/sdk-testing",
                 "reference": "419bc0a8a186cd546abcd38c30c7b8bee51a9c9b"
             },
             "require": {
@@ -2459,19 +2459,19 @@
                 "illuminate/support": "^12.0",
                 "pestphp/pest": "^3.0",
                 "php": "^8.2",
-                "plm/plugin-sdk": "@dev",
+                "polymorph/plugin-sdk": "@dev",
                 "symfony/http-foundation": "^7.0",
                 "symfony/http-kernel": "^7.0"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Plm\\PluginTestKit\\": "src/"
+                    "Polymorph\\PluginTestKit\\": "src/"
                 }
             },
             "autoload-dev": {
                 "psr-4": {
-                    "Plm\\PluginTestKit\\Tests\\": "tests/"
+                    "Polymorph\\PluginTestKit\\Tests\\": "tests/"
                 }
             },
             "scripts": {
@@ -2482,7 +2482,7 @@
             "license": [
                 "MIT"
             ],
-            "description": "PLM 2.0 Plugin Test Kit: authoritative in-memory fakes of the plugin SDK host contracts, for isolated (no host, no DB) plugin tests.",
+            "description": "Polymorph Plugin Test Kit: authoritative in-memory fakes of the plugin SDK host contracts, for isolated (no host, no DB) plugin tests.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -5881,7 +5881,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "plm/plugin-test-kit": 20
+        "polymorph/plugin-test-kit": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite';
-import { passwordConstraint } from '@plm/plugin-sdk';
+import { passwordConstraint } from '@polymorph/plugin-sdk';
 import { FormEvent, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { segmentPath } from '../app/navConfig';

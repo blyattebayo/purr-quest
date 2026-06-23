@@ -1,4 +1,4 @@
-import type { PluginHost } from '@plm/plugin-sdk';
+import type { PluginHost } from '@polymorph/plugin-sdk';
 
 export class NotificationService {
   constructor(private readonly host: PluginHost) {}

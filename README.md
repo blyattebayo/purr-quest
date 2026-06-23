@@ -1,6 +1,6 @@
 # PurrQuest
 
-PurrQuest is a PLM plugin for calm daily cat training quests. The public beta scope keeps the core loop simple: pet profile, daily quests, session preview, attempt finish, XP, stickers, progress, and a lightweight journal note per attempt.
+PurrQuest is a Polymorph plugin for calm daily cat training quests. The public beta scope keeps the core loop simple: pet profile, daily quests, session preview, attempt finish, XP, stickers, progress, and a lightweight journal note per attempt.
 
 ## Structure
 
@@ -55,10 +55,10 @@ Backend tests are owned by the plugin package and its own CI. This package carri
 
 ```bash
 composer install
-PLM_HOST_ROOT=/path/to/installed/be composer test
+POLYMORPH_HOST_ROOT=/path/to/installed/be composer test
 ```
 
-In this development container `PLM_HOST_ROOT` defaults to the sibling `be/` directory, so `composer test` works from `plugins/purr_quest`.
+In this development container `POLYMORPH_HOST_ROOT` defaults to the sibling `be/` directory, so `composer test` works from `plugins/purr_quest`.
 
 Core platform contract tests remain in `be/tests` and use synthetic plugins only — see [docs/plugin-tests.md](../../docs/plugin-tests.md).
 

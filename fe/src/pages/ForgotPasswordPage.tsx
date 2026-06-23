@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite';
-import { emailConstraint } from '@plm/plugin-sdk';
+import { emailConstraint } from '@polymorph/plugin-sdk';
 import { FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { segmentPath } from '../app/navConfig';
