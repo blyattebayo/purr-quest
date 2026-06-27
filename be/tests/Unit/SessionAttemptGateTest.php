@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Plm\PluginSdk\Data\DefinitionSeeder;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Programs\EnrollmentService;
 use Plugins\PurrQuest\Progression\ProgressionService;
@@ -16,9 +16,11 @@ use Plugins\PurrQuest\Session\SessionAttemptService;
  * ╨н╤В╨╛ ╨╖╨░╨║╤А╤Л╨▓╨░╨╡╤В ╤Г╤В╨╡╤З╨║╤Г XP/╨╝╨╡╤В╤А╨╕╨║ ╨╖╨░ ╨╜╨╡-╨╛╤В╨║╤А╤Л╤В╤Л╨╣ ╨║╨╛╨╜╤В╨╡╨╜╤В ╨▓ ╨╕╤Б╤В╨╛╤З╨╜╨╕╨║╨╡.
  */
 
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
+
 beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    $records = app(RecordStore::class);
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $records = $this->app->make(RecordStore::class);
 
     // ╨Ь╨╕╨╜╨╕╨╝╨░╨╗╤М╨╜╤Л╨╣ ╨║╤Г╤А╤Б ╤Б ╨┤╨▓╤Г╨╝╤П ╤Н╤В╨░╨┐╨░╨╝╨╕ (stage_2 ╨╖╨░╨▒╨╗╨╛╨║╨╕╤А╨╛╨▓╨░╨╜ ╨┐╤А╨╕ ╨╖╨░╨┐╨╕╤Б╨╕).
     $records->create(PurrQuestContent::DEF_PROGRAMS, [
@@ -36,9 +38,9 @@ beforeEach(function (): void {
         'blocks' => [['code' => 'drill_b', 'type' => 'drill', 'difficulty' => 'easy', 'base_xp' => 20, 'mastery_target' => 3]],
     ]);
 
-    $this->attempts = app(SessionAttemptService::class);
-    $this->enrollment = app(EnrollmentService::class);
-    $this->progression = app(ProgressionService::class);
+    $this->attempts = $this->app->make(SessionAttemptService::class);
+    $this->enrollment = $this->app->make(EnrollmentService::class);
+    $this->progression = $this->app->make(ProgressionService::class);
 });
 
 it('rejects starting a drill for a pet that is not enrolled in the program', function (): void {

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Carbon;
-use Plm\PluginSdk\Data\DefinitionSeeder;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Session\AttemptQuery;
 
@@ -12,6 +12,8 @@ use Plugins\PurrQuest\Session\AttemptQuery;
  * ╨С╨╗╨╛╨║ 2 / B3 тАФ ╨╡╨┤╨╕╨╜╤Л╨╣ ╨╕╤Б╤В╨╛╤З╨╜╨╕╨║ ╤З╤В╨╡╨╜╨╕╨╣ ╨╝╨░╤Б╤В╨╡╤А╨╕ ╨╕╨╖ ╨┐╨╛╨┐╤Л╤В╨╛╨║. ╨д╨╕╨║╤Б╨╕╤А╤Г╨╡╤В ╨┐╨╛╨▓╨╡╨┤╨╡╨╜╨╕╨╡,
  * ╨║╨╛╤В╨╛╤А╨╛╨╡ ╤А╨░╨╜╤М╤И╨╡ ╨▒╤Л╨╗╨╛ ╨┐╤А╨╛╨┤╤Г╨▒╨╗╨╕╤А╨╛╨▓╨░╨╜╨╛ ╨▓ SessionAttemptService ╨╕ EnrollmentService.
  */
+
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
 
 function seedPurrQuestAttempt(RecordStore $records, array $overrides = []): void
 {
@@ -28,9 +30,9 @@ function seedPurrQuestAttempt(RecordStore $records, array $overrides = []): void
 }
 
 beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    $this->records = app(RecordStore::class);
-    $this->query = app(AttemptQuery::class);
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $this->records = $this->app->make(RecordStore::class);
+    $this->query = $this->app->make(AttemptQuery::class);
 });
 
 it('counts unique calm days, collapsing multiple calm attempts on the same day', function (): void {

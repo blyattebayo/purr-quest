@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Plm\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Progression\ProgressionService;
 
@@ -12,9 +12,11 @@ use Plugins\PurrQuest\Progression\ProgressionService;
  * ╤Н╤В╨╛ ╤Б╨╡╤В╨║╨░ ╨▒╨╡╨╖╨╛╨┐╨░╤Б╨╜╨╛╤Б╤В╨╕ ╨┐╨╛╨┤ ╤А╨╡╤Д╨░╨║╤В╨╛╤А╨╕╨╜╨│ ╨╕╨┤╨╡╨╝╨┐╨╛╤В╨╡╨╜╤В╨╜╨╛╤Б╤В╨╕ ╨▓ ╨С╨╗╨╛╨║╨╡ 2 (╨╜╨░╤Е╨╛╨┤╨║╨░ B2).
  */
 
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
+
 beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    $this->service = app(ProgressionService::class);
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $this->service = $this->app->make(ProgressionService::class);
 });
 
 it('awards xp once and reports awarded=true first, false on a repeated attempt_id', function (): void {

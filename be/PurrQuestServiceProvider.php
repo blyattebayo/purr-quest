@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Plugins\PurrQuest;
 
-use Polymorph\PluginSdk\Data\DefinitionSeeder;
 use Polymorph\PluginSdk\PluginServiceProvider;
 use Polymorph\PluginSdk\Validation\ValidationConstraints;
 use Plugins\PurrQuest\Achievements\AchievementService;
@@ -51,7 +50,7 @@ final class PurrQuestServiceProvider extends PluginServiceProvider
     {
         // Идемпотентно: схемы каталога + стартовый контент (треки и сессии).
         PurrQuestContent::seedDefinitions(
-            $this->app->make(DefinitionSeeder::class),
+            $this->definitions(),
             $this->app->make(ValidationConstraints::class),
         );
         $this->app->make(PurrQuestContent::class)->seedContent();

@@ -9,6 +9,8 @@ use Plugins\PurrQuest\Progression\LevelCurve;
  * incrementToNext(L) = round(100 * 1.5^(L-1)).
  */
 
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
+
 beforeEach(function (): void {
     $this->curve = new LevelCurve();
 });

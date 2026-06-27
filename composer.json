@@ -11,11 +11,6 @@
             "Plugins\\PurrQuest\\": "be/"
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "Plugins\\PurrQuest\\Tests\\": "tests/"
-        }
-    },
     "require-dev": {
         "polymorph/plugin-test-kit": "@dev"
     },
@@ -32,7 +27,7 @@
         }
     ],
     "scripts": {
-        "test": "vendor/bin/pest"
+        "test": "vendor/bin/pest be/tests --bootstrap=vendor/autoload.php"
     },
     "config": {
         "allow-plugins": {

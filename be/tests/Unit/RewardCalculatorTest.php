@@ -15,6 +15,8 @@ use Plugins\PurrQuest\Session\SessionAttemptService;
  *   outcome:    calm 1.0 / cautious 0.9 / refused 1.0 / stressed 1.0 (null/╨╕╨╜╨░╤З╨╡ 1.0)
  */
 
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
+
 beforeEach(function (): void {
     $this->calc = new RewardCalculator();
 });

@@ -26,11 +26,14 @@ export class PetStore {
   }
 
   get activePet(): PetDto | null {
+    if (!Array.isArray(this.pets) || this.pets.length === 0) {
+      return null;
+    }
     return this.pets.find((p) => p.isActive) ?? this.pets[0] ?? null;
   }
 
   get hasPets(): boolean {
-    return this.pets.length > 0;
+    return Array.isArray(this.pets) && this.pets.length > 0;
   }
 
   /** Первичная загрузка питомцев провалилась — гейт показывает ошибку с «Повторить» (F1). */
@@ -42,7 +45,7 @@ export class PetStore {
     await runAsyncAction(this, this.notifications, () => this.api.pets(), {
       fallback: 'Не удалось загрузить питомцев',
       onSuccess: (pets) => {
-        this.pets = pets;
+        this.pets = Array.isArray(pets) ? pets : [];
         this.loaded = true;
       },
     });

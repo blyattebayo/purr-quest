@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-use Database\Factories\UserFactory;
 use Illuminate\Support\Carbon;
-use Plm\PluginSdk\Data\DefinitionSeeder;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\ProgramService;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Pets\PetService;
 use Plugins\PurrQuest\Programs\EnrollmentService;
 use Plugins\PurrQuest\Session\SessionAttemptService;
 
-beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    app(PurrQuestContent::class)->seedContent();
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
 
-    $user = UserFactory::new()->create();
-    $this->actingAs($user);
+beforeEach(function (): void {
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $this->app->make(PurrQuestContent::class)->seedContent();
+
+    $user = $this->actingAs(1);
     $this->uid = (int) $user->id;
-    $this->pet = app(PetService::class)->create($this->uid, ['name' => 'Milo']);
+    $this->pet = $this->app->make(PetService::class)->create($this->uid, ['name' => 'Milo']);
 });
 
 it('counts drill mastery by unique calm days and advances the course stage', function (): void {
-    $programs = app(ProgramService::class);
-    $enrollment = app(EnrollmentService::class);
-    $records = app(RecordStore::class);
+    $programs = $this->app->make(ProgramService::class);
+    $enrollment = $this->app->make(EnrollmentService::class);
+    $records = $this->app->make(RecordStore::class);
 
     $enrollment->enroll($this->pet->id, 'carrier_friends');
     $stage = $programs->stagesFor('carrier_friends')[0];
@@ -52,7 +52,7 @@ it('counts drill mastery by unique calm days and advances the course stage', fun
         ]);
     }
 
-    expect(app(SessionAttemptService::class)->calmMasteryDays($this->pet->id, 'carrier_friends', $stage->code, $blockCode))->toBe(2)
+    expect($this->app->make(SessionAttemptService::class)->calmMasteryDays($this->pet->id, 'carrier_friends', $stage->code, $blockCode))->toBe(2)
         ->and($enrollment->recordDrillCompletion($this->pet->id, 'carrier_friends', $stage->code, $blockCode, 'calm'))->toBe([]);
 
     $records->create(PurrQuestContent::DEF_ATTEMPTS, [

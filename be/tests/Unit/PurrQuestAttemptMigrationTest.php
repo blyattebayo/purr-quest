@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-use Database\Factories\UserFactory;
 use Illuminate\Support\Carbon;
-use Plm\PluginSdk\Data\DefinitionSeeder;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Content\ProgramService;
 use Plugins\PurrQuest\Pets\PetService;
 use Plugins\PurrQuest\Progression\ProgressionService;
 use Plugins\PurrQuest\Session\SessionAttemptService;
 
-beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    app(PurrQuestContent::class)->seedContent();
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
 
-    $user = UserFactory::new()->create();
-    $this->actingAs($user);
+beforeEach(function (): void {
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $this->app->make(PurrQuestContent::class)->seedContent();
+
+    $user = $this->actingAs(1);
     $this->uid = (int) $user->id;
 
-    $this->pet = app(PetService::class)->create($this->uid, ['name' => 'Milo']);
-    $stage = app(ProgramService::class)->stagesFor('carrier_friends')[0];
+    $this->pet = $this->app->make(PetService::class)->create($this->uid, ['name' => 'Milo']);
+    $stage = $this->app->make(ProgramService::class)->stagesFor('carrier_friends')[0];
     $block = $stage->drillBlocks()[0];
     $this->programCode = 'carrier_friends';
     $this->stageCode = $stage->code;
@@ -29,7 +29,7 @@ beforeEach(function (): void {
 });
 
 it('starts an attempt on the core data platform', function (): void {
-    $attempts = app(SessionAttemptService::class);
+    $attempts = $this->app->make(SessionAttemptService::class);
 
     $attempt = $attempts->start($this->uid, $this->programCode, $this->stageCode, $this->blockCode, $this->pet->id);
 
@@ -43,7 +43,7 @@ it('starts an attempt on the core data platform', function (): void {
 });
 
 it('finishes idempotently', function (): void {
-    $attempts = app(SessionAttemptService::class);
+    $attempts = $this->app->make(SessionAttemptService::class);
     $attempt = $attempts->start($this->uid, $this->programCode, $this->stageCode, $this->blockCode, $this->pet->id);
 
     // 'failed' ╨╜╨╡ ╤В╤А╨╛╨│╨░╨╡╤В ╨┐╤А╨╛╨│╤А╨╡╤Б╤Б╨╕╤О тАФ ╨╕╨╖╨╛╨╗╨╕╤А╤Г╨╡╨╝ ╨╕╨│╤А╨╛╨▓╨╛╨╣ ╤Ж╨╕╨║╨╗ ╨┐╨╛╨┐╤Л╤В╨║╨╕.
@@ -59,10 +59,10 @@ it('finishes idempotently', function (): void {
 });
 
 it('scopes ownership of attempts', function (): void {
-    $attempts = app(SessionAttemptService::class);
+    $attempts = $this->app->make(SessionAttemptService::class);
     $attempt = $attempts->start($this->uid, $this->programCode, $this->stageCode, $this->blockCode, $this->pet->id);
 
-    $other = (int) UserFactory::new()->create()->id;
+    $other = 2;
 
     expect($attempts->ownedOrNull($this->uid, $attempt->id))->not->toBeNull()
         ->and($attempts->ownedOrNull($other, $attempt->id))->toBeNull()
@@ -70,7 +70,7 @@ it('scopes ownership of attempts', function (): void {
 });
 
 it('runs the full finish flow end-to-end on the core platform', function (): void {
-    $attempts = app(SessionAttemptService::class);
+    $attempts = $this->app->make(SessionAttemptService::class);
     $attempt = $attempts->start($this->uid, $this->programCode, $this->stageCode, $this->blockCode, $this->pet->id);
 
     $outcome = $attempts->finish($attempt, 'completed', 'calm');
@@ -80,13 +80,13 @@ it('runs the full finish flow end-to-end on the core platform', function (): voi
         // ╨Я╨╡╤А╨▓╤Л╨╣ ╨╖╨░╨▓╨╡╤А╤И╤С╨╜╨╜╤Л╨╣ drill тЖТ ╨░╤З╨╕╨▓╨║╨░ first_drill (total_completed >= 1).
         ->and($outcome['unlocked'])->not->toBeEmpty();
 
-    $summary = app(ProgressionService::class)->summary($this->pet->id);
+    $summary = $this->app->make(ProgressionService::class)->summary($this->pet->id);
     expect($summary['totalXp'])->toBeGreaterThan(0)
         ->and($summary['streakDays'])->toBe(1);
 });
 
 it('lists recent finished attempts and today completions', function (): void {
-    $store = app(RecordStore::class);
+    $store = $this->app->make(RecordStore::class);
     // ╨Я╤А╤П╨╝╨╛ ╤Б╨╛╨╖╨┤╨░╤С╨╝ ╨╖╨░╨▓╨╡╤А╤И╤С╨╜╨╜╤Л╨╡ ╨╖╨░╨┐╨╕╤Б╨╕ (╨╝╨╕╨╜╤Г╤П progression), ╤З╤В╨╛╨▒╤Л ╨┐╤А╨╛╨▓╨╡╤А╨╕╤В╤М ╨╖╨░╨┐╤А╨╛╤Б╤Л.
     $store->create(PurrQuestContent::DEF_ATTEMPTS, [
         'pet_id' => $this->pet->id,
@@ -100,7 +100,7 @@ it('lists recent finished attempts and today completions', function (): void {
         'finished_at' => Carbon::now()->toIso8601String(),
     ]);
 
-    $attempts = app(SessionAttemptService::class);
+    $attempts = $this->app->make(SessionAttemptService::class);
 
     $recent = $attempts->recentForPet($this->uid, $this->pet->id, 10);
     expect($recent)->toHaveCount(1)

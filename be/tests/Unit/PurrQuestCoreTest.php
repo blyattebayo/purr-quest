@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-use Database\Factories\UserFactory;
-use Plm\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Pets\PetService;
 use Plugins\PurrQuest\Progression\LevelCurve;
 use Plugins\PurrQuest\Session\RewardCalculator;
 use Plugins\PurrQuest\Session\SessionAttemptService;
+
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
 
 it('calculates rewards with safe stop as meaningful progress', function (): void {
     $calculator = new RewardCalculator();
@@ -33,12 +34,11 @@ it('keeps level curve deterministic around boundaries', function (): void {
 it('archives active pet and activates the next visible pet', function (): void {
     // ╨Я╨╕╤В╨╛╨╝╤Ж╤Л ╤В╨╡╨┐╨╡╤А╤М ╨╢╨╕╨▓╤Г╤В ╨▓ ╨┐╨╗╨░╤В╤Д╨╛╤А╨╝╨╡ ╨┤╨░╨╜╨╜╤Л╤Е ╤П╨┤╤А╨░ (definition purr_quest.pets);
     // ╨▓╨╗╨░╨┤╨╡╨╗╨╡╤Ж = author ╨╖╨░╨┐╨╕╤Б╨╕, ╨┐╨╛╤Н╤В╨╛╨╝╤Г ╨┤╨╡╨╣╤Б╤В╨▓╤Г╨╡╨╝ ╨╛╤В ╨╗╨╕╤Ж╨░ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П.
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    $user = UserFactory::new()->create();
-    $this->actingAs($user);
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $user = $this->actingAs(1);
     $uid = (int) $user->id;
 
-    $pets = app(PetService::class);
+    $pets = $this->app->make(PetService::class);
     $first = $pets->create($uid, ['name' => 'Milo']);
     $second = $pets->create($uid, ['name' => 'Luna']);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Plm\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Metrics\MetricsService;
 
@@ -14,9 +14,11 @@ use Plugins\PurrQuest\Metrics\MetricsService;
  * ╨н╤В╨╛ ╤Б╨╜╨╕╨╝╨░╨╡╤В ╨╜╨░╤Е╨╛╨┤╨║╤Г B6 ╨▒╨╡╨╖ ╨┐╤А╨░╨▓╨╛╨║ (╤Д╨╕╨║╤Б╨╕╤А╤Г╨╡╨╝ ╤Е╨░╤А╨░╨║╤В╨╡╤А╨╕╨╖╨░╤Ж╨╕╨╡╨╣).
  */
 
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
+
 beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    $this->metrics = app(MetricsService::class);
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $this->metrics = $this->app->make(MetricsService::class);
 });
 
 it('returns the last-written value deterministically for same-second points', function (): void {

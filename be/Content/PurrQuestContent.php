@@ -18,28 +18,30 @@ use Polymorph\PluginSdk\Validation\ValidationConstraints;
  */
 final class PurrQuestContent
 {
-    public const DEF_ACHIEVEMENTS = 'purr_quest.achievements';
+    // Голые имена сущностей: внутренний slug storage key схемы строит ядро
+    // (schemas.code становится plugin__purr_quest__achievements и т.д.).
+    public const DEF_ACHIEVEMENTS = 'achievements';
 
     /** Ф2: программы (многонедельные курсы) и их этапы. */
-    public const DEF_PROGRAMS = 'purr_quest.programs';
-    public const DEF_PROGRAM_STAGES = 'purr_quest.program_stages';
+    public const DEF_PROGRAMS = 'programs';
+    public const DEF_PROGRAM_STAGES = 'program_stages';
 
     /** Операционные сущности на платформе данных ядра (миграция со своих таблиц). */
-    public const DEF_PETS = 'purr_quest.pets';
-    public const DEF_ATTEMPTS = 'purr_quest.attempts';
-    public const DEF_PROGRESSION = 'purr_quest.progression';
-    public const DEF_PROGRESSION_EVENTS = 'purr_quest.progression_events';
-    public const DEF_PET_ACHIEVEMENTS = 'purr_quest.pet_achievements';
+    public const DEF_PETS = 'pets';
+    public const DEF_ATTEMPTS = 'attempts';
+    public const DEF_PROGRESSION = 'progression';
+    public const DEF_PROGRESSION_EVENTS = 'progression_events';
+    public const DEF_PET_ACHIEVEMENTS = 'pet_achievements';
 
     /** Ф2: запись питомца на программу + прогресс этапов (per-pet). */
-    public const DEF_ENROLLMENT = 'purr_quest.program_enrollment';
-    public const DEF_STAGE_PROGRESS = 'purr_quest.stage_progress';
+    public const DEF_ENROLLMENT = 'program_enrollment';
+    public const DEF_STAGE_PROGRESS = 'stage_progress';
 
     /** Ф3: онбординг-ассессмент питомца (per-pet). */
-    public const DEF_ASSESSMENT = 'purr_quest.pet_assessment';
+    public const DEF_ASSESSMENT = 'pet_assessment';
 
     /** Ф4: поведенческие метрики во времени (per-pet, append-only). */
-    public const DEF_METRICS = 'purr_quest.pet_metrics';
+    public const DEF_METRICS = 'pet_metrics';
 
     public const SCHEMA_VERSION = 5;
 

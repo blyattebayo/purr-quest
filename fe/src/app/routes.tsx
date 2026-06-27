@@ -38,7 +38,7 @@ const ROUTES: { path: string; element: React.ReactElement }[] = [
 /**
  * Роуты micro-app работают и в автономном режиме (пути от '/'), и при
  * монтировании хостом по mountPath — каждый сегмент регистрируется дважды
- * (см. эталон mcp_registry_2).
+ * (см. эталон context-router).
  */
 export function AppRoutes() {
   return (

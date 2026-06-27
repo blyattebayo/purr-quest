@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Carbon;
-use Plm\PluginSdk\Data\DefinitionSeeder;
-use Plm\PluginSdk\Data\RecordStore;
+use Polymorph\PluginSdk\Data\DefinitionSeeder;
+use Polymorph\PluginSdk\Data\RecordStore;
 use Plugins\PurrQuest\Content\PurrQuestContent;
 use Plugins\PurrQuest\Metrics\MetricsService;
 use Plugins\PurrQuest\Programs\EnrollmentService;
@@ -16,9 +16,11 @@ use Plugins\PurrQuest\Session\SessionAttemptService;
  * ╨▓╤Л╨╕╨│╤А╨░╨╗ ╨┤╤А╤Г╨│╨╛╨╣ ╨╖╨░╨┐╤А╨╛╤Б) тАФ ╨╝╨╡╤В╤А╨╕╨║╨╕ ╨Э╨Х ╨┤╨▓╨╕╨│╨░╤О╤В╤Б╤П ╨┐╨╛╨▓╤В╨╛╤А╨╜╨╛.
  */
 
+uses(\Polymorph\PluginTestKit\PluginTestCase::class);
+
 beforeEach(function (): void {
-    PurrQuestContent::seedDefinitions(app(DefinitionSeeder::class));
-    $records = app(RecordStore::class);
+    PurrQuestContent::seedDefinitions($this->app->make(DefinitionSeeder::class), $this->app->make(\Polymorph\PluginSdk\Validation\ValidationConstraints::class));
+    $records = $this->app->make(RecordStore::class);
 
     $records->create(PurrQuestContent::DEF_PROGRAMS, [
         'code' => 'test_course', 'type' => 'course', 'category' => 'bonding', 'title' => 'TC', 'order' => 1,
@@ -32,9 +34,9 @@ beforeEach(function (): void {
     ]);
 
     $this->records = $records;
-    $this->attempts = app(SessionAttemptService::class);
-    $this->metrics = app(MetricsService::class);
-    app(EnrollmentService::class)->enroll(petId: 7, programCode: 'test_course');
+    $this->attempts = $this->app->make(SessionAttemptService::class);
+    $this->metrics = $this->app->make(MetricsService::class);
+    $this->app->make(EnrollmentService::class)->enroll(petId: 7, programCode: 'test_course');
 });
 
 it('moves a metric on the first (awarded) finish', function (): void {
